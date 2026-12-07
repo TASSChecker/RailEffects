@@ -1,14 +1,51 @@
 {
   "name": "raileffects",
+  "productName": "RailEffects",
   "private": true,
-  "version": "0.1.1",
+  "version": "0.2.0",
+  "description": "WebGPU-first real-time graphics effects desktop application",
   "type": "module",
+  "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "electron .",
+    "package:win": "npm run build && electron-builder --win nsis portable --x64"
   },
   "devDependencies": {
+    "electron": "^39.0.0",
+    "electron-builder": "^26.0.12",
     "vite": "^6.4.1"
+  },
+  "build": {
+    "appId": "com.raileffects.desktop",
+    "productName": "RailEffects",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ],
+      "artifactName": "${productName}-${version}-${target}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "${productName}-${version}-portable-${arch}.${ext}"
+    }
   }
 }
