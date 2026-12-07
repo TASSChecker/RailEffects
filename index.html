@@ -15,14 +15,14 @@
   <main>
     <section class="stage">
       <div class="stagehead"><div><span class="eyebrow">100% WEBGPU EFFECTS PIPELINE</span><h1>Graphics pipeline</h1></div><span class="pill">WEBGPU · WGSL CORE</span></div>
-      <div class="canvaswrap"><canvas id="preview"></canvas><div class="canvaslabel">SYNTHETIC TEST SCENE · NOT A GAME CAPTURE</div></div>
+      <div class="capturebar"><select id="captureSource" aria-label="Game window or screen"></select><button id="refreshCapture" class="ghost">Refresh</button><button id="startCapture" class="primary">Capture game</button><button id="stopCapture" class="ghost">Stop</button><span id="captureStatus">Select a game window or screen</span></div><div class="canvaswrap"><canvas id="preview"></canvas><div id="canvasLabel" class="canvaslabel">SYNTHETIC TEST SCENE · NOT A GAME CAPTURE</div></div>
       <div class="stagefoot"><span>Frame time <b id="frameTime">—</b></span><span>Renderer <b>WebGPU</b></span><span>Resolution <b id="resolution">—</b></span></div>
     </section>
     <aside class="panel">
       <div class="panelhead"><div><span class="eyebrow">POST-PROCESSING</span><h2>Effects</h2></div><button id="reset" class="ghost">Reset</button></div>
       <div id="controls"></div>
       <div class="actions"><button id="save">Save preset</button><label class="upload">Load preset<input id="load" type="file" accept=".json,application/json"></label></div>
-      <p class="note">AO and SSR are currently preview approximations. Production-quality MXAO/SSR require game-provided depth and preferably normal buffers.</p>
+      <p class="note">Live capture applies color-based WebGPU post-processing. True MXAO and SSR require game depth/normal buffers and are unavailable on ordinary desktop capture.</p>
     </aside>
   </main>
   <script type="module" src="/src/main.js"></script>
