@@ -1,19 +1,22 @@
 # Technical roadmap
 
-## Why the game bridge is separate
+## Implemented foundations
 
-A WebGPU renderer cannot simply take over an arbitrary game's DirectX/Vulkan swapchain. Capture, synchronization, resource sharing, presentation and anti-cheat compatibility are API- and game-specific. RailEffects therefore keeps the effect engine independent from capture adapters.
+1. WebGPU/WGSL preview renderer and live controls.
+2. Electron desktop shell, Windows x64 installer and portable EXE workflow.
+3. Desktop window/screen capture through Electron desktopCapturer.
+4. Captured video frames imported as WebGPU external textures for live color post-processing.
 
-## Depth-dependent effects
+## Capture boundary
 
-- MXAO-style occlusion needs a depth buffer. Reliable world-space radius and stable contact shadows benefit from linearized depth and normals.
-- SSR needs color + depth and ideally normals, camera matrices and motion vectors. Screen-space methods cannot reflect objects outside the visible frame and need fallback/denoising.
-- Fog distance should be reconstructed from depth; the current synthetic preview only demonstrates the control path.
+The current capture path uses Windows desktop/window capture exposed through Electron/Chromium. It captures visible pixels, not the game's internal render targets. It is most suitable for windowed and borderless modes; exclusive fullscreen, protected content, overlays, anti-cheat policies, HDR and multi-GPU configurations may behave differently.
 
-## Milestones
+A color-only capture cannot provide a real depth buffer. Therefore it cannot produce true MXAO or physically grounded SSR. Those effects must remain marked unavailable until a validated game/API adapter supplies depth, normals and camera data. Never silently substitute a screen-space vignette and call it MXAO.
 
-1. WebGPU lab (current): live controls, preset JSON, shader pipeline.
-2. Render graph: intermediate textures, depth/normal inputs, ping-pong passes.
-3. Effects: multi-pass bloom, depth-aware AO, hierarchical SSR, temporal accumulation and denoising.
-4. Adapters: evaluate DX11/DX12/Vulkan capture paths individually.
-5. Installer, diagnostics, profiles and compatibility database.
+## Next milestones
+
+1. Validate packaged EXE and WebGPU external-texture import on Windows 10/11 + NVIDIA/AMD/Intel GPUs.
+2. Add capture diagnostics, frame pacing, resolution scaling and robust source reconnect.
+3. Build multi-pass render graph and temporal history textures.
+4. Research native depth extraction/interop adapters per graphics API and game.
+5. Implement real depth-aware AO, SSR, denoising and performance presets once depth data is available.
