@@ -1,7 +1,19 @@
 const { app, BrowserWindow, shell, ipcMain, desktopCapturer } = require('electron');
 const path = require('node:path');
 
-ipcMain.handle('capture:list-sources', async () => {\n  const sources = await desktopCapturer.getSources({ types: ['window', 'screen'], thumbnailSize: { width: 160, height: 90 } });\n  return sources.map(source => ({ id: source.id, name: source.name, displayId: source.display_id }));\n});\n\nfunction createWindow() {
+ipcMain.handle('capture:list-sources', async () => {
+  const sources = await desktopCapturer.getSources({
+    types: ['window', 'screen'],
+    thumbnailSize: { width: 160, height: 90 }
+  });
+  return sources.map(source => ({
+    id: source.id,
+    name: source.name,
+    displayId: source.display_id
+  }));
+});
+
+function createWindow() {
   const win = new BrowserWindow({
     width: 1480,
     height: 940,
@@ -20,7 +32,9 @@ ipcMain.handle('capture:list-sources', async () => {\n  const sources = await de
   });
 
   win.webContents.setWindowOpenHandler(({ url }) => {
-    if (url.startsWith('https://') || url.startsWith('http://')) shell.openExternal(url);
+    if (url.startsWith('https://') || url.startsWith('http://')) {
+      shell.openExternal(url);
+    }
     return { action: 'deny' };
   });
 
@@ -33,7 +47,9 @@ app.whenReady().then(() => {
       if (!url.startsWith('file://')) event.preventDefault();
     });
   });
+
   createWindow();
+
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
