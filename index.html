@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090d16">
+  <title>RailEffects — Graphics Lab</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brandmark">R</span><div><b>RailEffects</b><small>WEBGPU GRAPHICS LAB</small></div></div>
+    <div class="status"><i></i><span id="gpuStatus">Initializing WebGPU…</span></div>
+  </header>
+  <main>
+    <section class="stage">
+      <div class="stagehead"><div><span class="eyebrow">100% WEBGPU EFFECTS PIPELINE</span><h1>Graphics pipeline</h1></div><span class="pill">WEBGPU · WGSL CORE</span></div>
+      <div class="canvaswrap"><canvas id="preview"></canvas><div class="canvaslabel">SYNTHETIC TEST SCENE · NOT A GAME CAPTURE</div></div>
+      <div class="stagefoot"><span>Frame time <b id="frameTime">—</b></span><span>Renderer <b>WebGPU</b></span><span>Resolution <b id="resolution">—</b></span></div>
+    </section>
+    <aside class="panel">
+      <div class="panelhead"><div><span class="eyebrow">POST-PROCESSING</span><h2>Effects</h2></div><button id="reset" class="ghost">Reset</button></div>
+      <div id="controls"></div>
+      <div class="actions"><button id="save">Save preset</button><label class="upload">Load preset<input id="load" type="file" accept=".json,application/json"></label></div>
+      <p class="note">AO and SSR are currently preview approximations. Production-quality MXAO/SSR require game-provided depth and preferably normal buffers.</p>
+    </aside>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
