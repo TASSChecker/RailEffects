@@ -1,0 +1,13 @@
+{
+  "name": "RailEffects Cinematic",
+  "version": 1,
+  "effects": {
+    "bloom": {"enabled": true, "intensity": 0.42},
+    "ao": {"enabled": true, "intensity": 0.62},
+    "reflections": {"enabled": true, "intensity": 0.58},
+    "fog": {"enabled": true, "intensity": 0.24},
+    "grading": {"enabled": true, "intensity": 0.38},
+    "sharpen": {"enabled": true, "intensity": 0.22},
+    "vignette": {"enabled": false, "intensity": 0.25}
+  }
+}
