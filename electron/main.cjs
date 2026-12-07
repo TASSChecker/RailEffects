@@ -1,7 +1,7 @@
-const { app, BrowserWindow, shell } = require('electron');
+const { app, BrowserWindow, shell, ipcMain, desktopCapturer } = require('electron');
 const path = require('node:path');
 
-function createWindow() {
+ipcMain.handle('capture:list-sources', async () => {\n  const sources = await desktopCapturer.getSources({ types: ['window', 'screen'], thumbnailSize: { width: 160, height: 90 } });\n  return sources.map(source => ({ id: source.id, name: source.name, displayId: source.display_id }));\n});\n\nfunction createWindow() {
   const win = new BrowserWindow({
     width: 1480,
     height: 940,
