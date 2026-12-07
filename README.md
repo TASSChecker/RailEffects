@@ -7,7 +7,7 @@ RailEffects is a universal graphics-effects project. Its rendering and post-proc
 ## What is included in 0.2
 
 - Windows x64 NSIS installer and portable EXE build pipeline.
-- Desktop shell with isolated preload and restricted navigation.
+- Desktop shell with isolated preload and restricted navigation.\n- Selectable window/screen capture for windowed and borderless games.\n- Live captured frames imported into the WebGPU pipeline as external video textures.\n- Color-based live effects: bloom, grading, sharpen, vignette and atmospheric tint.
 - WebGPU renderer and WGSL shader pipeline.
 - Live effect controls and JSON preset import/export.
 - Automated Windows packaging through GitHub Actions.
@@ -30,7 +30,7 @@ Connecting to an arbitrary existing game is a separate integration problem. A ga
 | Depth of field | Planned |
 | Temporal accumulation / denoising | Planned |
 
-**Important:** the current preview is a generated test scene, not a live game capture. The desktop EXE packaging does not itself make game capture or production MXAO/SSR complete. We will not label placeholder effects as finished.
+**Important:** the current preview is a generated test scene, not a live game capture. Ordinary desktop capture provides color only: production MXAO and SSR still need depth/normal buffers from a game-specific adapter. Capture compatibility varies by game, display mode, Windows and GPU driver. We will not label placeholder effects as finished.
 
 ## Build the Windows app
 
